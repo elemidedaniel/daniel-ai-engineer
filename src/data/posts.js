@@ -1,0 +1,78 @@
+export const posts = [
+  {
+    id: 'log-004',
+    idx: '004',
+    title: 'Why I stopped fine-tuning and started retrieving',
+    excerpt: 'A field note on choosing RAG over fine-tuning for most real problems — and the three cases where that advice breaks.',
+    tags: ['RAG', 'LLMs'],
+    date: '2026-06-18',
+    read: '6 min',
+body: [
+  "When I first started building AI applications, I thought fine-tuning was the solution to almost every limitation I encountered. If the model didn't know something, my instinct was to teach it. Over time, I realized that approach was expensive, slow to maintain, and often solving the wrong problem.",
+  "Most production AI systems don't fail because the model lacks intelligence—they fail because the model lacks access to the right information. Company documents change, knowledge bases grow, and policies evolve constantly. Retraining a model every time something changes simply doesn't scale.",
+  "Retrieval-Augmented Generation (RAG) completely changed my perspective. Instead of storing knowledge inside the model's weights, you store it externally in a searchable knowledge base. At inference time, the system retrieves the most relevant information and provides it as context for the model to reason over. The knowledge stays editable, auditable, and instantly up to date.",
+  "One of the biggest advantages of retrieval is that your source of truth remains outside the model. If a document changes today, the model can use that updated information on the very next request without another training run. That makes AI systems far easier to maintain while dramatically reducing operational costs.",
+  "This shift also changes how I think about debugging AI applications. Rather than wondering whether a model 'forgot' something during training, I can inspect the retrieval pipeline, verify the retrieved context, and understand exactly why a particular response was generated. The system becomes much more transparent.",
+  "That doesn't mean fine-tuning has disappeared from my toolbox. I still reach for it when I need to shape a consistent tone or output format that prompting alone can't maintain, teach a genuinely new capability the base model lacks, or optimize latency where every retrieval step matters. Those are behavioural problems, not knowledge problems.",
+  "Today my default approach is simple: retrieval first, fine-tuning second. I assume the model already knows how to reason; my job is to ensure it has access to the right information at the right time. Only after I've solved the visibility problem do I consider modifying the model itself.",
+  "The biggest lesson that stuck with me is this: most 'the model doesn't know X' problems are actually 'the model can't see X' problems. Before touching the weights, fix the seeing. In production AI, making knowledge accessible is usually far more valuable than making the model memorize it."
+],
+  },
+  {
+    id: 'log-003',
+    idx: '003',
+    title: 'The frontend is the interface to the model',
+    excerpt: 'AI products live or die on the last mile. Notes on streaming UIs, latency masking, and making inference feel instant.',
+    tags: ['Frontend', 'UX'],
+    date: '2026-05-02',
+    read: '8 min',
+body: [
+  "One lesson I've learned from building AI products is that users don't experience your model—they experience your interface. You can integrate the most powerful LLM available, but if the frontend feels slow, confusing, or unresponsive, people won't think your AI is smart. They'll think your product is broken.",
+  "The frontend is where trust is built. Every interaction, every animation, every loading state, and every response shapes how users perceive the intelligence behind the system. That's why I stopped thinking of the UI as just a presentation layer and started treating it as part of the AI experience itself.",
+  "Streaming responses has been the biggest improvement I've made to perceived performance. Instead of forcing users to stare at a blank screen while the model thinks, streaming tokens creates immediate feedback. Even if the total response still takes several seconds, seeing words appear almost instantly makes the application feel significantly faster and more natural.",
+  "Another technique that completely changed the user experience is latency masking. Optimistic updates, skeleton screens, progressive rendering, and meaningful status messages reassure users that something is happening behind the scenes. People are surprisingly patient when they can see progress, but they quickly lose confidence when all they get is a spinning loader.",
+  "I've also realized that frontend performance matters just as much as model performance. Smooth rendering, responsive interactions, efficient state management, and avoiding unnecessary re-renders are all part of delivering an AI product that feels intelligent. Even the smartest response loses its impact if it arrives through a sluggish interface.",
+  "As AI applications become more common, competitive advantage won't come only from having access to better models. It will come from building products that make those models feel fast, intuitive, and enjoyable to use. The companies that win won't necessarily have the smartest AI—they'll have the best user experience around it.",
+  "Today, whenever I build an AI product, I spend almost as much time thinking about the frontend experience as I do about prompts, models, or retrieval pipelines. Because in the end, users never judge the model directly. They judge the product sitting in front of it.",
+  "The biggest takeaway for me is simple: build the frontend like it's the product, because to the user, it is. The interface is the AI, and the last mile is often what separates a memorable product from a forgettable demo."
+],
+  },
+  {
+    id: 'log-002',
+    idx: '002',
+    title: 'Shipping a vision model without a GPU bill',
+    excerpt: 'Quantization, batching, and knowing when the CPU is genuinely enough. A pragmatic deployment log.',
+    tags: ['CV', 'Deploy'],
+    date: '2026-03-21',
+    read: '5 min',
+body: [
+  "When people think about deploying computer vision models, the default assumption is usually that you'll need a GPU. While that's true for many large-scale workloads, I've learned that a surprising number of vision applications can run perfectly well on CPUs if you're willing to spend time optimizing the pipeline instead of immediately scaling the hardware.",
+  "The biggest improvement came from quantization. Converting the model to INT8 significantly reduced memory usage and improved inference speed while maintaining almost identical accuracy for my use case. It's never a one-size-fits-all optimization, though—the impact depends heavily on the model architecture, dataset, and acceptable accuracy tradeoffs. Measure first, optimize second.",
+  "I also discovered that inference isn't the only bottleneck. Image preprocessing often consumes a significant portion of the total latency. Moving resizing, normalization, and other preprocessing steps to optimized OpenCV operations reduced overhead before the model even saw an image, making the entire pipeline noticeably faster.",
+  "Batching requests was another simple but powerful optimization. Instead of processing every image independently, grouping multiple requests into small batches improved CPU utilization and throughput without introducing unacceptable latency. Small architectural decisions like this often deliver bigger gains than switching hardware.",
+  "Profiling the entire inference pipeline taught me an important lesson: the model itself is rarely the only thing slowing your application down. Disk I/O, image decoding, preprocessing, serialization, network latency, and post-processing all contribute to the final response time. Optimizing the surrounding system is often more impactful than replacing the model.",
+  "None of this means GPUs aren't valuable—they absolutely are. Large models, high request volumes, or strict latency requirements often justify GPU acceleration. But treating GPUs as the default solution can lead to unnecessary infrastructure costs when software optimizations would have solved the problem just as effectively.",
+  "Today I approach deployment differently. Before reaching for more powerful hardware, I first profile the system, quantify the bottlenecks, optimize preprocessing, experiment with quantization, and evaluate batching strategies. Only after those optimizations do I decide whether additional compute is actually necessary.",
+  "The lesson that stuck with me is simple: reach for the GPU when the numbers demand it, not by reflex. Good engineering is often about making the most of the hardware you already have before paying for the hardware you think you need."
+],
+  },
+  {
+    id: 'log-001',
+    idx: '001',
+    title: 'Reading the machine: how I structure a codebase',
+    excerpt: 'Every project is an engine. Here is the file structure I reach for and why the seams matter more than the parts.',
+    tags: ['Craft', 'Architecture'],
+    date: '2026-01-09',
+    read: '4 min',
+body: [
+  "One thing I've come to appreciate is that a good codebase isn't defined by how many files it has or which framework it uses. It's defined by how easy it is to understand. A new developer should be able to open the project, glance at the folder structure, and immediately form a mental model of how the application works.",
+  "Early on, I used to organize projects by file type—putting all components together, all hooks together, and all utilities together. It worked for small applications, but as projects grew, finding the right place for new features became increasingly difficult. The structure reflected the tools I was using rather than the product I was building.",
+  "Now I organize code by responsibility instead of file type. Layouts handle application structure, UI components focus on presentation, pages orchestrate features, and data layers deal with fetching and transforming information. Each part has a clearly defined purpose, making the architecture predictable and easier to extend.",
+  "I also try to separate business logic from presentation wherever possible. Components should focus on rendering, while data fetching, transformations, and state management live elsewhere. That separation makes components easier to test, reuse, and maintain as the product evolves.",
+  "Design consistency follows the same philosophy. Colors, typography, spacing, animations, and other design tokens belong in a single source of truth rather than being scattered throughout the codebase. When branding changes or a design system evolves, the entire application can adapt without hunting through dozens of files.",
+  "As applications become larger, the boundaries between modules become more important than the modules themselves. Clear interfaces, predictable dependencies, and well-defined responsibilities reduce coupling and allow individual parts of the system to evolve independently without introducing unnecessary complexity.",
+  "I've found that maintainability isn't achieved through clever abstractions—it's achieved through clarity. Future contributors, including your future self, should spend their time building features rather than trying to understand the architecture.",
+  "The biggest lesson I've learned is that every codebase is an engine. Individual parts can always be replaced, but when the seams between those parts are clean, the system stays stable no matter how much it grows."
+],
+  },
+];
