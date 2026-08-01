@@ -4,6 +4,7 @@ import signallens from "../images/signallens.png";
 import thex from "../images/thex.png";
 import applyai from "../images/applyai.png";
 import assitant from "../images/ai-assitant.jpg";
+import sqleval from "../images/sqleval.png";
 
 
 export const projects = [
@@ -13,7 +14,7 @@ export const projects = [
   desc: "A production-ready AI evaluation platform for benchmarking Text-to-SQL models. It executes LLM-generated SQL against real databases, evaluates correctness, tracks latency and cost, analyzes failure modes, and visualizes results through an interactive dashboard for side-by-side model comparison.",
   stack: ["React", "FastAPI", "Python", "SQLite", "LLMs"],
   github: "https://github.com/elemidedaniel/sqleval",
-  demo: "https://sqleval-frontend.vercel.app/",
+  demo: "https://sqleval.vercel.app/",
   image: sqleval,
 },
   {
