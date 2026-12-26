@@ -1,33 +1,50 @@
-import medicare from "../images/medicare.png";
-import reachio from "../images/reachio.png";
-import signallens from "../images/signallens.png";
-import thex from "../images/thex.png";
-import applyai from "../images/applyai.png";
-import assitant from "../images/ai-assitant.jpg";
 import sqleval from "../images/sqleval.png";
+import applyai from "../images/applyai.png";
+import reachio from "../images/reachio.png";
+import clausewise from "../images/Clausewise.png";
+import sheetwise from "../images/Sheetwise.png";
+import payflow from "../images/Payflow.png";
 
 
 export const projects = [
   {
-  id: "p01",
-  title: "SQLEval",
-  desc: "A production-ready AI evaluation platform for benchmarking Text-to-SQL models. It executes LLM-generated SQL against real databases, evaluates correctness, tracks latency and cost, analyzes failure modes, and visualizes results through an interactive dashboard for side-by-side model comparison.",
-  stack: ["React", "FastAPI", "Python", "SQLite", "LLMs"],
-  github: "https://github.com/elemidedaniel/sqleval",
-  demo: "https://sqleval.vercel.app/",
-  image: sqleval,
-},
+    id: "p01",
+    title: "SQLEval",
+    desc: "An evaluation harness for Text-to-SQL. It runs model-generated SQL against a database, compares the results with the expected answer, sorts every failure into a named category, and tracks accuracy, cost and latency across models and prompt versions.",
+    stack: ["Python", "FastAPI", "Next.js", "TypeScript", "SQLite", "LLM Evals"],
+    github: "https://github.com/elemidedaniel/sqleval",
+    demo: "https://sqleval.vercel.app/",
+    image: sqleval,
+  },
   {
     id: "p02",
-    title: "ApplyAI",
-    desc: "An AI-powered resume optimization platform that analyzes job descriptions and helps tailor resumes for ATS compatibility. Built with modern AI workflows, prompt engineering, and a responsive frontend.",
-    stack: ["React", "Next.js", "Python", "LLMs", "OpenAI API"],
-    github: "https://github.com/elemidedaniel/ApplyAi",
-    demo: "https://apply-ai-rouge-six.vercel.app/",
-    image: applyai,
+    title: "PayFlow",
+    desc: "Cash-flow management for small businesses, with offline transaction entry that avoids duplicates, Paystack payments, and AI-assisted reminders that need approval before anything is done.",
+    stack: ["Python", "FastAPI", "JavaScript", "SQLAlchemy", "Paystack", "Groq API"],
+    github: "https://github.com/elemidedaniel/payflow",
+    demo: "https://payflow-one-beryl.vercel.app/",
+    image: payflow,
   },
-    {
+  {
     id: "p03",
+    title: "ClauseWise",
+    desc: "An AI contract review tool that pulls out clauses with an LLM and checks each quoted clause against the document's text, so you can see that the wording really is there.",
+    stack: ["Python", "FastAPI", "LLMs", "Groq API"],
+    github: "https://github.com/elemidedaniel/clausewise",
+    demo: "https://clausewise-iota.vercel.app/",
+    image: clausewise,
+  },
+  {
+    id: "p04",
+    title: "SheetWise",
+    desc: "Ask questions about a spreadsheet in plain English. The LLM turns each question into a structured operation, Pandas does the calculation, and the numbers in the explanation are checked against the result.",
+    stack: ["Python", "FastAPI", "React", "Pandas", "PostgreSQL", "Supabase"],
+    github: "https://github.com/elemidedaniel/SheetWise",
+    demo: "https://sheetwise-bice.vercel.app/",
+    image: sheetwise,
+  },
+  {
+    id: "p05",
     title: "Reachio",
     desc: "Built and optimized a business platform with responsive interfaces, API integrations, and structured data workflows to improve user experience and application performance.",
     stack: ["React", "Next.js", "TypeScript", "REST API"],
@@ -35,46 +52,13 @@ export const projects = [
     demo: "https://reachio-client.vercel.app/",
     image: reachio,
   },
-    {
-    id: "p04",
-    title: "Medicare",
-    desc: "Developed a modern healthcare platform focused on accessibility, responsive design, and intuitive user experience while integrating scalable frontend architecture and reusable components.",
-    stack: ["Next.js", "React", "Tailwind CSS", "Frontend"],
-    github: "https://github.com/elemidedaniel/medicare",
-    demo: "https://medicare-two-chi.vercel.app/",
-    image: medicare,
-  },
-  {
-    id: "p05",
-    title: "AI Doc Assistant",
-    desc: "Built an intelligent document assistant using Retrieval-Augmented Generation (RAG), semantic search, embeddings, and vector databases to answer questions from uploaded documents with contextual accuracy.",
-    stack: ["Python", "FastAPI", "LangChain", "RAG", "ChromaDB"],
-    github: "https://github.com/elemidedaniel/ai-doc-assistant",
-    image: assitant,
-  },
-
   {
     id: "p06",
-    title: "SignalLens",
-    desc: "Developed an AI-driven analytics platform that processes structured data, generates actionable insights, and presents results through interactive dashboards and visualizations.",
-    stack: ["Python", "AI", "Data Analysis", "React"],
-    github: "https://github.com/elemidedaniel/signallens",
-    demo: "https://signallens-virid.vercel.app/dashboard",
-    image: signallens,
+    title: "ApplyAI",
+    desc: "An AI job application assistant used by 50+ people in two months. It scores a resume against a job description, finds missing keywords, tailors the resume, drafts cover letters and prepares interview questions.",
+    stack: ["React", "Vite", "JavaScript", "Groq API", "Vercel"],
+    github: "https://github.com/elemidedaniel/ApplyAi",
+    demo: "https://apply-ai-rouge-six.vercel.app/",
+    image: applyai,
   },
-{
-  id: "p07",
-  title: "TheX",
-  desc: "Built a modern React component library featuring reusable, accessible, and animated UI components. Designed with TypeScript, motion-first interactions, responsive design, and comprehensive documentation to help developers build beautiful interfaces faster.",
-  stack: [
-    "React",
-    "TypeScript",
-    "Tailwind CSS",
-    "Framer Motion",
-    "UI Library"
-  ],
-  github: "https://github.com/elemidedaniel/thex",
-  demo: "https://thex-three.vercel.app/",
-  image: thex,
-},
 ];
