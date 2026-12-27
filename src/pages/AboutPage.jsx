@@ -11,6 +11,10 @@ const STACK = {
     'Redux',
     'HTML',
     'CSS',
+    'responsive design', 
+    'accessibility', 
+    'design systems', 
+    'UI polish'
   ],
 
   Backend: [
