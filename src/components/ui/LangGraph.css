@@ -1,0 +1,85 @@
+/* Agent trace inspector. Uses the site tokens, so light and dark both work. */
+.tr { margin-top: 28px; overflow: hidden; }
+.tr__bar { flex-wrap: wrap; }
+.tr__tabs { margin-left: auto; display: flex; gap: 6px; }
+.tr__tab { font-size: 0.7rem; padding: 5px 10px; border: 1px solid var(--line-2); color: var(--ink-dim); transition: 0.2s; }
+.tr__tab:hover { color: var(--grn); }
+.tr__tab.is-on { color: var(--grn); border-color: var(--grn); box-shadow: 0 0 10px var(--grn-glow); }
+.tr__query { padding: 14px 18px; border-bottom: 1px dashed var(--line-2); font-size: 0.82rem; color: var(--ink); }
+
+.tr__graph {
+  list-style: none; display: flex; align-items: center; padding: 34px 18px;
+  background-image: radial-gradient(var(--line-2) 1px, transparent 1px); background-size: 18px 18px;
+}
+.tr__cell { display: flex; align-items: center; flex: 1 1 0; min-width: 0; }
+.tr__cell:last-child { flex: 0 0 auto; }
+.tr__node {
+  position: relative; flex: 0 0 auto; min-width: 116px; padding: 12px 14px; text-align: center;
+  background: var(--bg-1); border: 1px solid var(--line-2); transition: border-color 0.3s;
+}
+.tr__node.is-io { min-width: 84px; border-radius: 999px; }
+.tr__node.is-done { border-color: var(--grn-soft); }
+.tr__ring { position: absolute; inset: -5px; border: 2px solid var(--grn); box-shadow: 0 0 18px var(--grn-glow); pointer-events: none; }
+.tr__node.is-io .tr__ring { border-radius: 999px; }
+.tr__name { display: block; font-size: 0.82rem; font-weight: 700; color: var(--ink); }
+.tr__node.is-on .tr__name { color: var(--grn); }
+.tr__sub { display: block; font-size: 0.62rem; color: var(--ink-dim); margin-top: 2px; }
+.tr__edge { position: relative; flex: 1 1 auto; height: 1px; min-width: 12px; margin: 0 6px; background: var(--line-2); }
+.tr__edge.is-live { background: var(--grn); box-shadow: 0 0 8px var(--grn-glow); }
+.tr__edge.is-back { background: var(--amber); }
+.tr__packet {
+  position: absolute; top: 50%; left: var(--p); width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%; background: var(--grn); box-shadow: 0 0 10px var(--grn-glow);
+}
+.tr__edge.is-back .tr__packet { background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+
+.tr__body { display: grid; grid-template-columns: 1.15fr 1fr; border-top: 1px solid var(--line-2); }
+.tr__pane { padding: 18px; min-width: 0; }
+.tr__pane + .tr__pane { border-left: 1px solid var(--line-2); }
+.tr__spans { list-style: none; margin-top: 12px; display: flex; flex-direction: column; gap: 2px; }
+.tr__span {
+  width: 100%; display: grid; grid-template-columns: 72px 1fr 52px; gap: 10px; align-items: center;
+  padding: 6px 8px; text-align: left; font-size: 0.72rem; color: var(--ink-dim); border-left: 2px solid transparent;
+}
+.tr__span:hover { background: var(--bg-2); }
+.tr__span.is-on { background: var(--bg-2); border-left-color: var(--grn); color: var(--ink); }
+.tr__span.is-next { opacity: 0.45; }
+.tr__track { position: relative; display: block; height: 8px; background: var(--line); }
+.tr__fill { position: absolute; top: 0; bottom: 0; background: var(--grn); }
+.tr__fill.is-loop { background: var(--amber); }
+.tr__ms { text-align: right; }
+
+.tr__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.tr__stats div { border: 1px solid var(--line-2); padding: 10px; }
+.tr__stats dt { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-dim); }
+.tr__stats dd { font-family: var(--f-disp); font-size: 1.5rem; font-weight: 700; color: var(--grn); }
+.tr__stats dd.is-amber { color: var(--amber); }
+.tr__score { display: flex; justify-content: space-between; gap: 10px; font-size: 0.68rem; color: var(--ink-dim); margin: 16px 0 6px; }
+.tr__meter { position: relative; height: 10px; background: var(--line); }
+.tr__level { display: block; height: 100%; background: var(--grn); }
+.tr__level.is-low { background: var(--amber); }
+.tr__mark { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); }
+.tr__out { margin-top: 16px; min-height: 108px; font-size: 0.78rem; line-height: 1.7; color: var(--ink-dim); }
+.tr__answer { margin-top: 8px; padding-left: 10px; border-left: 2px solid var(--grn); color: var(--ink); }
+
+.tr__controls { display: flex; align-items: center; gap: 8px; padding: 12px 18px; border-top: 1px solid var(--line-2); background: var(--bg-2); }
+.tr__btn { min-width: 36px; height: 34px; padding: 0 10px; border: 1px solid var(--line-2); font-size: 0.75rem; color: var(--ink); }
+.tr__btn:hover:not(:disabled) { border-color: var(--grn); color: var(--grn); }
+.tr__btn:disabled { opacity: 0.35; cursor: default; }
+.tr__btn--play { min-width: 68px; }
+.tr__scrub { flex: 1; min-width: 0; accent-color: var(--grn); }
+.tr__count { font-size: 0.72rem; color: var(--ink-dim); }
+
+@media (max-width: 900px) {
+  .tr__body { grid-template-columns: 1fr; }
+  .tr__pane + .tr__pane { border-left: 0; border-top: 1px solid var(--line-2); }
+}
+
+/* narrow screens: the graph runs top to bottom */
+@media (max-width: 760px) {
+  .tr__graph { flex-direction: column; }
+  .tr__cell, .tr__cell:last-child { flex: 0 0 auto; flex-direction: column; }
+  .tr__node, .tr__node.is-io { min-width: 160px; }
+  .tr__edge { flex: 0 0 auto; width: 1px; height: 30px; min-width: 0; margin: 6px 0; }
+  .tr__packet { top: var(--p); left: 50%; }
+}

@@ -1,5 +1,4 @@
 import Reveal from '../components/ui/Reveal.jsx';
-import Githubstats from '../components/ui/Githubstats.jsx';
 
 const STACK = {
   Languages: ['Python', 'JavaScript', 'TypeScript', 'SQL'],
@@ -136,7 +135,6 @@ export default function AboutPage() {
             </Reveal>
           ))}
         </div>
-        <Githubstats />
       </section>
       
     </div>

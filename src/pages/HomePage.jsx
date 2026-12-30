@@ -1,51 +1,13 @@
-import DataRain from '../components/ui/DataRain.jsx';
+import Hero from '../components/ui/Hero.jsx';
 import LangGraph from '../components/ui/LangGraph.jsx';
 import ContactSection from '../components/ui/ContactSection.jsx';
 import Reveal from '../components/ui/Reveal.jsx';
-import useTypewriter from '../hooks/useTypewriter.js';
 
 export default function HomePage({ onNavigate }) {
-  const role = useTypewriter('frontend + ai engineer', { speed: 55, delay: 700 });
-
   return (
     <div className="home">
       {/* ---------- HERO ---------- */}
-      <section className="hero">
-        <div className="hero__rain"><DataRain density={0.45} /></div>
-        <div className="shell hero__inner">
-          <p className="hero__eyebrow read">
-            <span className="grn">$</span> whoami
-          </p>
-
-          <h1 className="hero__name disp d-mega">
-            <span className="hero__name-line">ELEMIDE</span>
-            <span className="hero__name-line hero__name-line--2">DANIEL<span className="hero__block" /></span>
-          </h1>
-
-          <p className="hero__role">
-            <span className="grn">&gt;</span> {role.out}
-            {!role.done && <span className="caret" />}
-          </p>
-
-          <p className="hero__blurb">
-            I build interfaces for intelligent systems — production React on the
-            front, LangGraph agents and model-serving on the back. I treat AI as
-            inspectable machinery, not magic.
-          </p>
-
-          <div className="hero__cta">
-            <button className="btn btn--solid" onClick={() => onNavigate('work')}>view work ↗</button>
-            <button className="btn btn--ghost" onClick={() => onNavigate('about')}>./about</button>
-          </div>
-
-          <div className="hero__stats">
-            <div className="hero__stat"><span className="disp hero__stat-n">15+</span><span className="read">stack tools</span></div>
-            <div className="hero__stat"><span className="disp hero__stat-n">30+</span><span className="read">shipped builds</span></div>
-            <div className="hero__stat"><span className="disp hero__stat-n grn">∞</span><span className="read">commits & counting</span></div>
-          </div>
-        </div>
-        <div className="hero__scroll read">scroll ↓</div>
-      </section>
+      <Hero onNavigate={onNavigate} />
 
       {/* ---------- LANGGRAPH SIGNATURE ---------- */}
       <section className="section shell lgwrap">
@@ -69,7 +31,7 @@ export default function HomePage({ onNavigate }) {
         <div className="caps__list">
           {[
             { n: '01', t: 'Frontend Systems', d: 'Scalable React architectures. Responsive, accessible, fast — because the last mile is the product.', tags: ['React', 'Zustand', 'TanStack', 'TypeScript'] },
-            { n: '02', t: 'AI Engineering', d: 'LangGraph agents, RAG pipelines, vision inference. Wired into real products with observable state.', tags: ['PyTorch', 'LangChain', 'RAG', 'OpenCV'] },
+            { n: '02', t: 'AI Engineering', d: 'LangGraph agents, RAG pipelines, vision inference. Wired into real products with observable state.', tags: ['PyTorch', 'LangChain', 'RAG'] },
             { n: '03', t: 'Backend & APIs', d: 'Typed FastAPI services with auth, migrations, and the boring reliability that keeps systems up.', tags: ['FastAPI', 'PostgreSQL', 'Docker', 'JWT'] },
           ].map((c, i) => (
             <Reveal as="article" key={c.n} className="caprow" delay={i * 80}>

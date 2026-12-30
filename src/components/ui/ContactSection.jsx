@@ -45,7 +45,7 @@ export default function ContactSection() {
             </div>
             <div className="contact__meta-body">
               <p className="read">response ...... <span className="grn">&lt; 24h</span></p>
-              <p className="read">timezone ...... IST · UTC+5:30</p>
+              <p className="read">timezone ...... WAT · UTC+1:00</p>
               <p className="read">state ......... <span className="grn">● accepting work</span></p>
             </div>
           </div>
