@@ -1,5 +1,6 @@
+import rubriq from "../images/Rubriq.webp";
 import sqleval from "../images/sqleval.png";
-import applyai from "../images/applyai.png";
+import applyai from "../images/Applyai.webp";
 import reachio from "../images/reachio.png";
 import clausewise from "../images/Clausewise.png";
 import sheetwise from "../images/Sheetwise.png";
@@ -9,6 +10,15 @@ import payflow from "../images/Payflow.png";
 export const projects = [
   {
     id: "p01",
+    title: "Rubriq",
+    desc: "Scores an AI answer against a rubric. An LLM judge gives each criterion a score, a short reason and quotes; code checks that each quote is really in the answer and handles rules such as word limits. A person can override any score.",
+    stack: ["Python", "FastAPI", "React", "TypeScript", "Groq API", "LLM Evals"],
+    github: "https://github.com/elemidedaniel/rubriq",
+    demo: "https://rubriq-blue.vercel.app/",
+    image: rubriq,
+  },
+  {
+    id: "p02",
     title: "SQLEval",
     desc: "An evaluation harness for Text-to-SQL. It runs model-generated SQL against a database, compares the results with the expected answer, sorts every failure into a named category, and tracks accuracy, cost and latency across models and prompt versions.",
     stack: ["Python", "FastAPI", "Next.js", "TypeScript", "SQLite", "LLM Evals"],
@@ -17,7 +27,7 @@ export const projects = [
     image: sqleval,
   },
   {
-    id: "p02",
+    id: "p03",
     title: "PayFlow",
     desc: "Cash-flow management for small businesses, with offline transaction entry that avoids duplicates, Paystack payments, and AI-assisted reminders that need approval before anything is done.",
     stack: ["Python", "FastAPI", "JavaScript", "SQLAlchemy", "Paystack", "Groq API"],
@@ -26,7 +36,7 @@ export const projects = [
     image: payflow,
   },
   {
-    id: "p03",
+    id: "p04",
     title: "ClauseWise",
     desc: "An AI contract review tool that pulls out clauses with an LLM and checks each quoted clause against the document's text, so you can see that the wording really is there.",
     stack: ["Python", "FastAPI", "LLMs", "Groq API"],
@@ -35,7 +45,7 @@ export const projects = [
     image: clausewise,
   },
   {
-    id: "p04",
+    id: "p05",
     title: "SheetWise",
     desc: "Ask questions about a spreadsheet in plain English. The LLM turns each question into a structured operation, Pandas does the calculation, and the numbers in the explanation are checked against the result.",
     stack: ["Python", "FastAPI", "React", "Pandas", "PostgreSQL", "Supabase"],
@@ -44,7 +54,7 @@ export const projects = [
     image: sheetwise,
   },
   {
-    id: "p05",
+    id: "p06",
     title: "Reachio",
     desc: "Built and optimized a business platform with responsive interfaces, API integrations, and structured data workflows to improve user experience and application performance.",
     stack: ["React", "Next.js", "TypeScript", "REST API"],
@@ -53,7 +63,7 @@ export const projects = [
     image: reachio,
   },
   {
-    id: "p06",
+    id: "p07",
     title: "ApplyAI",
     desc: "An AI job application assistant used by 50+ people in two months. It scores a resume against a job description, finds missing keywords, tailors the resume, drafts cover letters and prepares interview questions.",
     stack: ["React", "Vite", "JavaScript", "Groq API", "Vercel"],
